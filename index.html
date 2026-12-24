@@ -3,172 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Dave Holle | Security engineer, SASE and AI</title>
-  <meta name="description" content="Dave Holle is a Denver-area security engineer with 15+ years in financial services, focused on SASE and Zero Trust with Zscaler, and learning to build and secure AI agents.">
-  <meta name="theme-color" content="#1e3a32">
-  <meta property="og:title" content="Dave Holle | Security engineer, SASE and AI">
-  <meta property="og:description" content="Zero Trust and SASE with Zscaler for 44,000 employees. Now learning to build and secure AI agents.">
+  <title>Dave Holle | SASE, Zero Trust and AI security</title>
+  <meta name="description" content="Dave Holle is a security engineer in the Denver area who works on enterprise Zero Trust, SASE and AI security.">
+  <meta name="theme-color" content="#1b2225">
+  <meta property="og:title" content="Dave Holle | SASE, Zero Trust and AI security">
+  <meta property="og:description" content="Enterprise Zero Trust and SASE solutions, and AI security.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://daveholle.us/">
+  <meta property="og:image" content="https://daveholle.us/img/port.jpg">
   <link rel="canonical" href="https://daveholle.us/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<main class="port">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/port-tall.jpg">
+    <img src="img/port.jpg" alt="A rainy container port at dusk: cranes, a moored freighter and city towers under a grey sky full of television static">
+  </picture>
+  <canvas id="static" width="720" height="420" aria-hidden="true"></canvas>
+  <div class="who">
+    <h1>Dave Holle</h1>
+    <p>Zero Trust, SASE and AI security</p>
+    <a href="#resume" id="open">Open my résumé</a>
+  </div>
+</main>
 
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="name" href="#top">Dave Holle</a>
-      <nav aria-label="Sections">
-        <a href="#sase">SASE</a>
-        <a href="#ai">AI</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<dialog id="resume" aria-label="Dave Holle's résumé">
+  <div class="tools">
+    <button type="button" id="plain" aria-pressed="false">Plain version</button>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="screen" id="screen">
+    <p class="c" aria-hidden="true">**** DAVE HOLLE BASIC V2 ****</p>
+    <p class="c" aria-hidden="true">64K RAM SYSTEM</p>
+    <p aria-hidden="true">READY.<br>LOAD "RESUME",8,1</p>
+    <p aria-hidden="true">SEARCHING FOR RESUME<br>LOADING<br>READY.<br>RUN</p>
 
-  <main id="main">
-    <section class="intro wrap" id="top" aria-labelledby="intro-title">
-      <h1 id="intro-title">Hi, I’m Dave. I work on the path between people and their applications.</h1>
-      <p class="lede">I’m a security engineer in the Denver area with 15 years in financial services. At Charles Schwab I helped move 44,000 employees and more than 4,000 applications off a legacy proxy and onto Zscaler. Lately I’ve been learning to build AI agents, and to keep them safe.</p>
-      <p class="status">Looking for my next role in SASE, Zero Trust or AI security: hybrid, remote or in the Denver area.</p>
+    <h2 class="name">Dave Holle</h2>
+    <p>Lakewood, Colorado</p>
+    <p>Hi, I’m Dave. I help companies get people to the apps they need, safely. I’ve spent my career in financial services, mostly on enterprise Zero Trust and SASE with Zscaler. Now I’m adding AI security: building small AI agents and working out how to keep them in bounds.</p>
+    <p>I’m looking for my next role in SASE, Zero Trust or AI security. Hybrid, remote or around Denver.</p>
 
-      <figure class="path-figure">
-        <ol class="path" aria-label="The path a request takes from a user to an application">
-          <li><span class="stop" aria-hidden="true"></span><strong>Endpoint</strong><span>Client Connector, certificates</span></li>
-          <li><span class="stop" aria-hidden="true"></span><strong>Local network</strong><span>DNS, DHCP, Wi‑Fi</span></li>
-          <li><span class="stop" aria-hidden="true"></span><strong>ISP</strong><span>The internet in between</span></li>
-          <li class="is-policy"><span class="stop" aria-hidden="true"></span><strong>Zscaler</strong><span>Identity, policy, inspection</span></li>
-          <li><span class="stop" aria-hidden="true"></span><strong>Application</strong><span>SaaS, web or private</span></li>
-        </ol>
-        <figcaption>When someone couldn’t reach an app, my job was figuring out where along this path it broke. Bringing in Zscaler Digital Experience (ZDX) made that a lot faster.</figcaption>
-      </figure>
-    </section>
+    <h3>AI security: what I’m building now</h3>
+    <ul>
+      <li>Running my own projects with AI agents that wait for my OK before they act.</li>
+      <li>Giving AI tools only the access they need, read-only where that works.</li>
+      <li>Connecting AI assistants to AWS through MCP for cost and security reports.</li>
+      <li>Trying open-weight models on my own computer.</li>
+    </ul>
 
-    <section class="block wrap" id="sase" aria-labelledby="sase-title">
-      <div class="block-head">
-        <h2 id="sase-title">SASE and Zero Trust</h2>
-      </div>
-      <div class="block-body">
-        <p>This is where most of my experience is. I’ve worked mainly on the security side of SASE, what Zscaler calls SSE: the secure web gateway, zero trust network access, SSL/TLS inspection and digital experience monitoring.</p>
+    <h3>Work</h3>
+    <h4>Senior Engineer, Security Development &amp; Engineering</h4>
+    <p class="when">Charles Schwab, Lone Tree, CO. 2020 to 2026</p>
+    <ul>
+      <li>Helped roll out enterprise-wide Zero Trust access with Zscaler ZIA, ZPA and ZDX.</li>
+      <li>Helped move business applications from an older web proxy to Zscaler, testing them with their owners.</li>
+      <li>Looked after web security policy: URL filtering, cloud firewall, SSL/TLS inspection and PAC files.</li>
+      <li>Set up private app access so people reach only what they need.</li>
+      <li>Tracked down tough DNS, proxy, sign-in and certificate problems, often with Wireshark.</li>
+      <li>Worked with endpoint, firewall, network and help desk teams on security incidents.</li>
+    </ul>
+    <h4>Information Security Engineer</h4>
+    <p class="when">Open Technology Solutions, Centennial, CO. 2014 to 2020</p>
+    <ul>
+      <li>Looked after security for three credit unions: firewalls, web proxy, VPN, multi-factor sign-in, intrusion detection, logging and incident response.</li>
+    </ul>
+    <h4>IT Support Specialist</h4>
+    <p class="when">Credit Union of Denver, Lakewood, CO. 2012 to 2014</p>
+    <ul>
+      <li>Led the move from Windows XP to Windows 7, which cut help desk tickets by nearly half.</li>
+    </ul>
+    <h4>Product Support Specialist</h4>
+    <p class="when">State Employees Credit Union of New Mexico, Santa Fe. 2010 to 2012</p>
 
-        <h3>At Charles Schwab, 2020 to 2026</h3>
-        <ul class="facts">
-          <li>Helped lead the Zero Trust rollout on Zscaler ZIA, ZPA and ZDX for more than 44,000 employees.</li>
-          <li>Moved more than 4,000 applications from a legacy proxy to Zscaler, testing each one with its owners before cutover.</li>
-          <li>Ran ZIA policy day to day: URL filtering, cloud app control, cloud firewall, SSL/TLS inspection, PAC files and Client Connector forwarding.</li>
-          <li>Built ZPA application segments and access policies so people could reach private apps with least-privilege, identity-based access.</li>
-          <li>Served as a Tier‑3 escalation point for DNS, proxy and PAC, authentication, certificate and connectivity problems, usually with Wireshark and packet captures open.</li>
-          <li>Worked with the endpoint, firewall, networking and service desk teams to resolve complex security incidents.</li>
-        </ul>
+    <h3>Skills</h3>
+    <p>Zero Trust, SASE and SSE, Zscaler, network security, TLS inspection, incident response, troubleshooting</p>
 
-        <aside class="story" aria-labelledby="story-title">
-          <h3 id="story-title">A problem I learned a lot from</h3>
-          <p>During the migration, some applications broke as soon as they went behind SSL inspection. They used certificate pinning, so they rejected the inspection certificate. I worked through each one with packet captures and Zscaler logs, wrote bypass rules scoped as narrowly as I could, and confirmed the fix with each app’s owner. Access came back, and the list of exemptions stayed short.</p>
-        </aside>
+    <h3>Training and certifications</h3>
+    <ul>
+      <li>2026 Zscaler Digital Transformation Administrator (ZDTA)</li>
+      <li>2019 Certified Ethical Hacker (CEH), earned that year</li>
+      <li>2016 to 2019 SANS SEC401, SEC504 and SEC510</li>
+      <li>2018 WhiteHat Security: OWASP Top Ten and Threat Modeling</li>
+      <li>2017 Imperva SecureSphere System Administration</li>
+      <li>2015 Proofpoint Enterprise Protection &amp; Privacy Accredited Engineer</li>
+      <li>2006 Bachelor’s degree, Northern Arizona University</li>
+    </ul>
 
-        <h3>Before that</h3>
-        <p>At Open Technology Solutions I handled security for three credit unions: more than 25 Cisco and Check Point firewalls, a Symantec Blue Coat proxy, Cisco AnyConnect and Pulse Secure VPN, Duo MFA, Sourcefire IDS/IPS, SIEM work in Splunk and ArcSight, and incident response.</p>
-      </div>
-    </section>
+    <h3>Projects</h3>
+    <ul>
+      <li><a href="https://daveseuchre.com" rel="noopener">Dave’s Euchre</a>: a card game I made with help from AI coding tools. Come play.</li>
+      <li><a href="/bosch-paintings/">Bosch gallery</a>: paintings by Hieronymus Bosch to zoom into.</li>
+    </ul>
 
-    <section class="block wrap" id="ai" aria-labelledby="ai-title">
-      <div class="block-head">
-        <h2 id="ai-title">AI, and what I’m learning</h2>
-      </div>
-      <div class="block-body">
-        <p>I’m newer to AI than to security, so here is plainly what I’ve done so far. What connects the two for me: an AI agent with tools is a new kind of user. The questions I asked about every app at Schwab (who is this, what should it be able to reach, and what happens when it’s wrong) apply to agents too.</p>
-
-        <div class="work">
-          <article>
-            <h3>Dave’s Euchre</h3>
-            <p>A multiplayer card game for the web and iPhone that I built with AI coding assistants (Claude and Codex) and run on AWS. I’m not a career developer, so it’s been a crash course. I treated it the way I’d treat anything at work: security headers, rate limiting, unused SSH access turned off, and budget alarms that can shut the server down before costs run away. The iPhone version is heading into a TestFlight beta with friends and family.</p>
-            <p><a href="https://daveseuchre.com" rel="noopener">Play it at daveseuchre.com</a></p>
-          </article>
-          <article>
-            <h3>Agents that wait for approval</h3>
-            <p>I run my projects with a few AI agents: one writes code, one tests, one keeps an eye on AWS costs. Every step waits for my sign-off. I’m also designing a small personal assistant that can read my calendar and draft email, but can’t send anything without my explicit approval. It’s least privilege, applied to agents.</p>
-          </article>
-          <article>
-            <h3>MCP and AWS</h3>
-            <p>Connecting AI assistants to AWS through the Model Context Protocol (MCP) for cost, inventory and security reporting. I prefer read-only access wherever it does the job.</p>
-          </article>
-          <article>
-            <h3>Open-weight models</h3>
-            <p>Running open-weight models on my own machine to see how they behave without a cloud service in the middle.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block wrap" id="experience" aria-labelledby="experience-title">
-      <div class="block-head">
-        <h2 id="experience-title">Experience</h2>
-      </div>
-      <div class="block-body">
-        <ol class="timeline">
-          <li>
-            <p class="years">2020–2026</p>
-            <div>
-              <h3>Senior Engineer, Security Development &amp; Engineering</h3>
-              <p class="org">Charles Schwab, Lone Tree, Colorado</p>
-            </div>
-          </li>
-          <li>
-            <p class="years">2014–2020</p>
-            <div>
-              <h3>Information Security Engineer</h3>
-              <p class="org">Open Technology Solutions, Centennial, Colorado</p>
-            </div>
-          </li>
-          <li>
-            <p class="years">2012–2014</p>
-            <div>
-              <h3>IT Support Specialist</h3>
-              <p class="org">Credit Union of Denver, Lakewood, Colorado</p>
-              <p>Led the Windows XP to Windows 7 migration, which cut service desk tickets by nearly half.</p>
-            </div>
-          </li>
-          <li>
-            <p class="years">2010–2012</p>
-            <div>
-              <h3>Product Support Specialist</h3>
-              <p class="org">State Employees Credit Union of New Mexico, Santa Fe</p>
-            </div>
-          </li>
-        </ol>
-
-        <h3 class="list-title">Training and certifications</h3>
-        <ul class="creds">
-          <li>Zscaler Digital Transformation Administrator (ZDTA), 2026</li>
-          <li>EC-Council Certified Ethical Hacker (CEH), earned 2019</li>
-          <li>SANS SEC401, SEC504 and SEC510, 2016–2019</li>
-          <li>WhiteHat Security: OWASP Top Ten and Threat Modeling, 2018</li>
-          <li>Imperva SecureSphere System Administration, 2017</li>
-          <li>Proofpoint Enterprise Protection &amp; Privacy Accredited Engineer, 2015</li>
-          <li>Bachelor’s degree, Northern Arizona University, 2006</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">If you think I could help your team, I’d be glad to talk.</h2>
-      <p class="contact-links">
-        <a class="button" href="mailto:daveholle@outlook.com?subject=Hello%20from%20daveholle.us">Email daveholle@outlook.com</a>
-        <a href="https://www.linkedin.com/in/dholle2" rel="noopener">LinkedIn</a>
-        <a href="mailto:daveholle@outlook.com?subject=R%C3%A9sum%C3%A9%20request">Ask for my résumé</a>
-      </p>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <p>© 2026 Dave Holle, Lakewood, Colorado</p>
-    <p><a href="/.well-known/security.txt">Security contact</a></p>
-  </footer>
+    <h3>Say hello</h3>
+    <ul>
+      <li><a href="mailto:daveholle@outlook.com?subject=Hello%20from%20daveholle.us">daveholle@outlook.com</a></li>
+      <li><a href="https://www.linkedin.com/in/daveholle2/" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p aria-hidden="true">READY.<br><span class="cursor"></span></p>
+  </div>
+</dialog>
+<script src="site.js"></script>
 </body>
 </html>

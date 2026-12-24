@@ -1,0 +1,62 @@
+/* daveholle.us: a photographic port, and a résumé on an 8-bit screen. */
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pixel;src:url(fonts/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#1b2225;color:#eef2f2;font:17px/1.55 Atkinson,system-ui,sans-serif;color-scheme:dark}
+a{color:inherit;text-underline-offset:.3em}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.port{position:relative;height:100vh;height:100dvh;min-height:300px;overflow:hidden}
+.port img,#static{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#static{pointer-events:none;opacity:.16;mix-blend-mode:overlay;image-rendering:pixelated;-webkit-mask:url(img/port-sky.png) center/cover no-repeat;mask:url(img/port-sky.png) center/cover no-repeat}
+@media (max-aspect-ratio:4/5){#static{-webkit-mask-image:url(img/port-tall-sky.png);mask-image:url(img/port-tall-sky.png)}}
+.who{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(18px,4vw,52px) calc(26px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,11,13,.82));text-shadow:0 1px 10px #000}
+.who h1{margin:0;font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.who p{margin:4px 0 6px;color:#d3dbdc}
+.who a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;padding:clamp(10px,3.4vw,40px);background:#6c5eb5;color:#c9c2ff;overflow:auto}
+dialog::backdrop{background:#000a}
+.tools{display:flex;justify-content:flex-end;gap:10px;max-width:980px;margin:0 auto 10px}
+.tools button{min-height:44px;padding:0 14px;border:0;background:#2e236c;color:#fff;font:12px Pixel,monospace;text-transform:uppercase;cursor:pointer}
+.screen{max-width:980px;margin:0 auto;padding:clamp(14px,3.6vw,44px);background:#352879;font:13px/2 Pixel,ui-monospace,monospace;text-transform:uppercase;overflow-wrap:break-word}
+.screen p,.screen ul{margin:0 0 2em;max-width:54em}
+.screen ul{padding:0;list-style:none}
+.screen li{position:relative;padding-left:2em;margin-bottom:.5em}
+.screen li::before{content:">";position:absolute;left:0}
+.screen h2,.screen h3,.screen h4{font:inherit;color:#fff;margin:0}
+.screen h2{font-size:clamp(20px,4.4vw,32px);line-height:1.6;margin-bottom:.4em}
+.screen h3{margin:3em 0 1.4em;display:table;background:#c9c2ff;color:#352879;padding:2px 8px}
+.screen h4{margin-top:1.6em}
+.screen .when{color:#9fe8e0;margin-bottom:.8em}
+.screen a{color:#fff}
+.screen .c{text-align:center;max-width:none;margin:0 0 .4em}
+.screen .wait{visibility:hidden}
+.cursor{display:inline-block;width:1em;height:1em;background:#c9c2ff;vertical-align:top;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:600px){.screen{font-size:11px}}
+
+dialog.plain{background:#fff;color:#111}
+dialog.plain .screen{background:#fff;font:17px/1.55 Atkinson,system-ui,sans-serif;text-transform:none}
+dialog.plain .screen :is(h2,h3,h4,a,.when){color:#111}
+dialog.plain .screen h3{background:none;padding:0;border-bottom:2px solid #111;display:block;font-weight:700}
+dialog.plain .screen h4{font-weight:700}
+dialog.plain .screen [aria-hidden="true"]{display:none}
+dialog.plain .screen .c+.c{display:none}
+dialog.plain .screen li{padding-left:1.1em}
+dialog.plain .screen li::before{content:"\2022"}
+
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+@media print{
+  :focus-visible{outline:0}
+  dialog[open] .screen :is(h3,h4){font-weight:700}
+  dialog[open] .screen li{padding-left:1.1em;margin-bottom:.15em}
+  dialog[open] .screen li::before{content:"\2022"}
+  body:has(dialog[open]) .port,.tools,.screen [aria-hidden="true"]{display:none}
+  dialog[open]{position:static;height:auto;max-height:none;overflow:visible;padding:0;background:#fff}
+  dialog[open] .screen{background:#fff;color:#000;padding:0;font:11pt/1.45 Atkinson,sans-serif;text-transform:none}
+  dialog[open] .screen :is(h2,h3,h4,a,.when){color:#000;background:none}
+  dialog[open] .screen .wait{visibility:visible}
+  dialog[open] .screen p,dialog[open] .screen ul{margin-bottom:.6em}
+  dialog[open] .screen h3{margin:1em 0 .4em;padding:0}
+}

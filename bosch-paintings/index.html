@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://upload.wikimedia.org; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Hieronymus Bosch: 25 paintings | Dave Holle</title>
+  <meta name="description" content="A swipeable gallery of Hieronymus Bosch's 25 surviving paintings, from The Garden of Earthly Delights to The Haywain, with high-resolution public-domain images. Tap any painting to pinch and zoom into the detail.">
+  <meta name="theme-color" content="#0f0d0b">
+  <link rel="canonical" href="https://daveholle.us/bosch-paintings/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="gallery.css?v=4">
+</head>
+<body>
+<div class="app">
+<header><h1>Hieronymus Bosch <span>· 25 paintings</span></h1><div class="sp"></div><span id="count" aria-live="polite">1 / 25</span><button type="button" id="all">All paintings</button></header>
+<main class="track" id="track" tabindex="0" aria-label="Paintings"></main>
+<footer><button type="button" id="prev" aria-label="Previous painting">‹ Prev</button><span class="hint">Swipe or use the arrows. Tap a painting to zoom.</span><button type="button" id="next" aria-label="Next painting">Next ›</button></footer>
+</div>
+<section class="grid" id="grid" hidden aria-label="All paintings">
+<div class="top"><h2>All 25 paintings</h2><button type="button" id="gridclose">Close</button></div>
+<div class="cards" id="cards"></div>
+<p class="about">Scholars credit Hieronymus Bosch (about 1450–1516) with roughly 25 surviving paintings. This set follows Wikipedia's list of his paintings, which draws on the Bosch Research and Conservation Project's 2016 catalogue. Four panels (The Ship of Fools, Gluttony and Lust, Death and the Miser and The Wayfarer) are pieces of one lost triptych. Two works are disputed, as their captions say. The Flood panels in Rotterdam and two wings in a New York private collection are sometimes counted too and aren't shown here. Every image is a public-domain photo on Wikimedia Commons, most of them the Bosch project's own museum scans; each caption links to its source.</p><p class="about"><a href="/">Back to daveholle.us</a></p>
+</section>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt=""><button type="button" class="close" id="zclose">Close</button><span class="zl" id="zl"></span></div>
+<script src="paintings.js?v=4"></script>
+<script src="gallery.js?v=4"></script>
+</body>
+</html>
